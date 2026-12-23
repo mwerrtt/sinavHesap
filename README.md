@@ -1,29 +1,30 @@
-<div align="center">
+<p align="center"><img src="assets/banner.svg" width="100%" alt="SınavHesap: What do I need on the final? / Finalden kaç almam lazım?"></p>
 
-<img src="assets/banner.svg" alt="SınavHesap — Know your target. Plan your final." width="100%" />
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js_15-0a0f24?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 15">
+  <img src="https://img.shields.io/badge/TypeScript_5-0a0f24?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5">
+  <img src="https://img.shields.io/badge/Tailwind_CSS_4-0a0f24?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4">
+  <img src="https://img.shields.io/badge/PostgreSQL_16-0a0f24?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 16">
+  <img src="https://img.shields.io/badge/Prisma_6-0a0f24?style=flat-square&logo=prisma&logoColor=white" alt="Prisma 6">
+  <img src="https://img.shields.io/badge/Docker_Compose-0a0f24?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose">
+</p>
 
-![Next.js](https://img.shields.io/badge/Next.js-15-111111?style=flat-square&logo=nextdotjs)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-6-8B5CF6?style=flat-square&logo=prisma&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
-
-**Know what you need to score before your final exam.**
-
-[Overview](#overview) · [Calculation](#calculation) · [Getting started](#getting-started) · [Architecture](#architecture) · [Türkçe](#türkçe)
-
-</div>
-
-## Overview
+<p align="center">
+  <a href="#features">Features</a> · <a href="#calculation">Calculation</a> · <a href="#getting-started">Getting started</a> · <a href="#admin-area">Admin</a> · <a href="#architecture">Architecture</a> · <a href="#türkçe">Türkçe</a>
+</p>
 
 SınavHesap is a full-stack exam grade calculator designed for Computer Programming students at İzmir University of Economics. Enter a midterm score, a project score and a target grade, and calculate the final exam score needed based on the selected course's assessment weights.
 
 The application interface is in Turkish. Its admin area manages courses and displays recorded calculation history.
 
+<p align="center">
+  <img src="assets/screenshots/calculator.webp" width="66%" alt="Calculator with midterm 50, project 70 and target 60; the result says at least 60.00 is needed on the final">
+  <img src="assets/screenshots/mobile.webp" width="29%" alt="The same calculation on a phone">
+</p>
+
 ## Features
 
-<img src="assets/features.svg" alt="Weighted calculation, result classification, course management and calculation history" width="100%" />
+
 
 - Weighted final score calculation with two-decimal rounding.
 - Result classification: feasible, already safe, or impossible to reach.
@@ -67,23 +68,23 @@ For a midterm score of 50, project score of 70 and target grade of 60, with weig
 
 ## Getting started
 
-### Option 1 — Docker Compose (local development)
+### Docker Compose
 
 ```bash
-git clone https://github.com/mwerrtt/s-navHesap.git
-cd s-navHesap
+git clone https://github.com/mwerrtt/sinavHesap.git
+cd sinavHesap
 docker compose up --build
 ```
 
 Open <http://localhost:3000>. The app entrypoint applies migrations and seeds initial records.
 
-### Option 2 — Local development
+### Without Docker for the app
 
 Requirements: Node.js 20+, npm, PostgreSQL 16 (or Docker for the database).
 
 ```bash
-git clone https://github.com/mwerrtt/s-navHesap.git
-cd s-navHesap
+git clone https://github.com/mwerrtt/sinavHesap.git
+cd sinavHesap
 npm ci
 cp .env.example .env
 docker compose up -d postgres
@@ -99,7 +100,9 @@ npm run dev
 
 Open <http://localhost:3000>.
 
-### Admin area and security
+## Admin area
+
+<p align="center"><img src="assets/screenshots/admin.webp" width="100%" alt="Admin dashboard with course weights and the latest calculations"></p>
 
 The admin login is at `/admin/login`. The seed script (`prisma/seed.ts`) creates a known local demo account. Use it only in a disposable local environment.
 
@@ -130,7 +133,8 @@ flowchart LR
 | Authentication | jose / bcryptjs |
 | Local orchestration | Docker Compose |
 
-### Pages and API
+<details>
+<summary><b>Pages and API</b></summary>
 
 | Route | Purpose |
 | --- | --- |
@@ -145,21 +149,26 @@ flowchart LR
 | `/api/admin/*` | Admin course and calculation endpoints |
 | `/api/auth/login`, `/api/auth/logout` | Authentication endpoints |
 
-### Repository structure
+</details>
+
+<details>
+<summary><b>Repository structure</b></summary>
 
 ```text
-s-navHesap/
+sinavHesap/
 ├── src/
 │   ├── app/                 # Pages, admin panel and API routes
 │   ├── components/          # Calculator, admin and UI components
 │   ├── lib/                 # Calculation, validation and authentication
 │   └── styles/              # Global styling
 ├── prisma/                  # Schema, migrations and seed data
-├── assets/                  # README illustrations
+├── assets/                  # README banner and screenshots
 ├── docker-compose.yml
 ├── Dockerfile
 └── README.md
 ```
+
+</details>
 
 ## Development
 
@@ -171,9 +180,7 @@ npm run db:migrate:deploy
 npm run db:seed
 ```
 
-The repository currently does not include a dedicated automated test suite. The graphics in this README are illustrations, not application screenshots. The setup and implementation are documented from the source code; no runtime verification or production deployment is claimed.
-
----
+There’s no automated test suite yet. The screenshots show the app running locally with the seeded courses.
 
 ## Türkçe
 
@@ -184,11 +191,3 @@ SınavHesap, İzmir Ekonomi Üniversitesi Bilgisayar Programcılığı öğrenci
 Yerelde çalıştırmak için Docker Compose kurulu olduğunda `docker compose up --build` komutunu kullan. Uygulama `http://localhost:3000` adresinde açılır. Manuel kurulumda Docker veritabanı için `.env` dosyasında 5433 portunu kullan. Varsayılan demo hesabı ve sırlar yalnızca yerel geliştirme içindir; canlı ortamda kullanılmamalıdır.
 
 Sonuçlar resmî geçme garantisi değildir. Güncel ders ağırlıklarını, final alt sınırını ve üniversitenin değerlendirme kurallarını ayrıca doğrula.
-
----
-
-<div align="center">
-
-Developed by [mwerrtt](https://github.com/mwerrtt) · Educational project
-
-</div>
